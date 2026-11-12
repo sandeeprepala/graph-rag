@@ -1,0 +1,12 @@
+{
+  "name": "kg-rag-ecommerce-server",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node index.js",
+    "seed": "node seed.js",
+    "evaluate": "node evaluate.js"
+  }
+}

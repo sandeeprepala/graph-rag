@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1790272387513,
+    "question": "What all phones are available?",
+    "method": "ours",
+    "rating": 0,
+    "timestamp": "2026-09-24T17:53:07.513Z"
+  },
+  {
+    "id": 1790272410661,
+    "question": "How do I fix Bluetooth disconnecting on AcmePhone 12?",
+    "method": "ours",
+    "rating": 1,
+    "timestamp": "2026-09-24T17:53:30.661Z"
+  },
+  {
+    "id": 1790274169765,
+    "question": "does acmephone 12 have warranty?",
+    "method": "ours",
+    "rating": 1,
+    "timestamp": "2026-09-24T18:22:49.765Z"
+  }
+]

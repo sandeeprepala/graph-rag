@@ -1,0 +1,149 @@
+[
+  {
+    "id": 1,
+    "category": "compatibility",
+    "question": "Is AcmeWidget Pro compatible with AcmePhone 12?",
+    "keyword": "compatible",
+    "mustNotContain": "incompatible",
+    "reference": "Yes, AcmeWidget Pro is fully compatible with AcmePhone 12, supporting 15W wireless charging and Bluetooth connectivity."
+  },
+  {
+    "id": 2,
+    "category": "compatibility",
+    "question": "Does AcmeWidget Pro work with AcmePhone 11?",
+    "keyword": "incompatible",
+    "mustNotContain": "fully compatible",
+    "reference": "No, AcmeWidget Pro is incompatible with AcmePhone 11 because AcmePhone 11 lacks Bluetooth v5.1 support."
+  },
+  {
+    "id": 3,
+    "category": "compatibility",
+    "question": "Will AcmeWidget Pro work with AcmePhone 13?",
+    "keyword": "compatible",
+    "mustNotContain": "incompatible",
+    "reference": "Yes, AcmeWidget Pro is compatible with AcmePhone 13."
+  },
+  {
+    "id": 4,
+    "category": "compatibility",
+    "question": "Can I use AcmeWidget Pro with NovaPhone X?",
+    "keyword": "incompatible",
+    "mustNotContain": "compatible",
+    "reference": "No, AcmeWidget Pro is incompatible with NovaPhone X due to coil misalignment."
+  },
+  {
+    "id": 5,
+    "category": "feature",
+    "question": "What battery capacity does AcmePhone 12 have?",
+    "keyword": "4000mAh",
+    "reference": "AcmePhone 12 has a 4000mAh battery."
+  },
+  {
+    "id": 6,
+    "category": "feature",
+    "question": "What port type does AcmePhone 11 have?",
+    "keyword": "Micro-USB",
+    "reference": "AcmePhone 11 features a Micro-USB port."
+  },
+  {
+    "id": 7,
+    "category": "feature",
+    "question": "What is the warranty period for AcmePhone 14?",
+    "keyword": "2 Years",
+    "reference": "AcmePhone 14 comes with a 2-Year warranty."
+  },
+  {
+    "id": 8,
+    "category": "feature",
+    "question": "What Bluetooth version does AcmePhone 14 use?",
+    "keyword": "v5.3",
+    "reference": "AcmePhone 14 uses Bluetooth v5.3."
+  },
+  {
+    "id": 9,
+    "category": "troubleshooting",
+    "question": "How do I fix Bluetooth disconnecting on AcmePhone 12?",
+    "keyword": "Reset Bluetooth",
+    "reference": "Reset Bluetooth & Wi-Fi settings under Settings -> System -> Reset."
+  },
+  {
+    "id": 10,
+    "category": "troubleshooting",
+    "question": "Left earbud of AcmeWireless Buds has no sound, how to fix?",
+    "keyword": "charging case",
+    "reference": "Place both earbuds in charging case and hold button for 10 seconds to factory reset."
+  },
+  {
+    "id": 11,
+    "category": "troubleshooting",
+    "question": "Zenith One stuck on logo on startup, how to reboot?",
+    "keyword": "Power",
+    "reference": "Press and hold Power + Volume Down buttons for 12 seconds."
+  },
+  {
+    "id": 12,
+    "category": "warranty",
+    "question": "What is covered under the warranty for AcmePhone 13?",
+    "keyword": "2-year",
+    "reference": "AcmePhone 13 standard 2-year warranty covers internal hardware defects and battery failure."
+  },
+  {
+    "id": 13,
+    "category": "warranty",
+    "question": "Is battery degradation covered under warranty for Apex 6?",
+    "keyword": "80%",
+    "reference": "Apex 6 has a 2-year warranty covering free battery replacement if capacity drops below 80%."
+  },
+  {
+    "id": 14,
+    "category": "compatibility",
+    "question": "Does Acme SmartWatch 2 work with Zenith Ultra?",
+    "keyword": "compatible",
+    "mustNotContain": "incompatible",
+    "reference": "Yes, Acme SmartWatch 2 is compatible with Zenith Ultra."
+  },
+  {
+    "id": 15,
+    "category": "compatibility",
+    "question": "Is Nova Magnetic Stand compatible with AcmePhone 11?",
+    "keyword": "incompatible",
+    "mustNotContain": "compatible",
+    "reference": "No, Nova Magnetic Stand is incompatible with AcmePhone 11."
+  },
+  {
+    "id": 16,
+    "category": "feature",
+    "question": "How fast does Zenith Ultra charge?",
+    "keyword": "80W",
+    "reference": "Zenith Ultra supports 80W USB-C fast charging."
+  },
+  {
+    "id": 17,
+    "category": "feature",
+    "question": "What is the speed of Acme Type-C Cable?",
+    "keyword": "10Gbps",
+    "reference": "Acme Type-C Cable supports data transfer speeds up to 10Gbps."
+  },
+  {
+    "id": 18,
+    "category": "general",
+    "question": "Can I bring Stellar PowerBank on an airplane?",
+    "keyword": "carry-on",
+    "reference": "Yes, Stellar PowerBank is 20000mAh (74Wh) which is below the 100Wh TSA carry-on limit."
+  },
+  {
+    "id": 19,
+    "category": "general",
+    "question": "How do I clean discolored Nova Case Pro?",
+    "keyword": "soapy water",
+    "reference": "Clean with mild warm soapy water or isopropyl alcohol wipe."
+  },
+  {
+    "id": 20,
+    "category": "compatibility",
+    "question": "Does Apex Screen Guard fit Apex 5?",
+    "keyword": "fits",
+    "mustNotContain": "incompatible",
+    "reference": "Yes, Apex Screen Guard fits Apex 5 perfectly."
+  }
+]

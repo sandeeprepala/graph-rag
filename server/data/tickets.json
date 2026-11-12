@@ -1,0 +1,322 @@
+[
+  {
+    "id": "TCK-1001",
+    "product": "AcmeWidget Pro",
+    "category": "compatibility",
+    "symptom": "Widget Pro not pairing with older phone",
+    "question": "Does AcmeWidget Pro work with AcmePhone 11?",
+    "resolution": "Customer A attempted pairing AcmeWidget Pro with AcmePhone 11. Connection failed because AcmePhone 11 lacks Bluetooth v5.1 support. AcmeWidget Pro is incompatible with AcmePhone 11."
+  },
+  {
+    "id": "TCK-1002",
+    "product": "AcmeWidget Pro",
+    "category": "compatibility",
+    "symptom": "Successful pairing and wireless charging",
+    "question": "Is AcmeWidget Pro compatible with AcmePhone 12?",
+    "resolution": "Customer B successfully connected AcmeWidget Pro to AcmePhone 12. Wireless charging 15W and Bluetooth telemetry synced immediately without issue."
+  },
+  {
+    "id": "TCK-1003",
+    "product": "AcmeWidget Pro",
+    "category": "compatibility",
+    "symptom": "Flawless operation with high end flagship",
+    "question": "Will AcmeWidget Pro pair with AcmePhone 13?",
+    "resolution": "Customer C verified that AcmeWidget Pro pairs seamlessly with AcmePhone 13. Fast 15W wireless charging and Bluetooth v5.3 connection operate smoothly."
+  },
+  {
+    "id": "TCK-1004",
+    "product": "AcmePhone 11",
+    "category": "troubleshooting",
+    "symptom": "Slow charging speed",
+    "question": "Why is AcmePhone 11 taking over 3 hours to charge?",
+    "resolution": "AcmePhone 11 uses a Micro-USB port and does not support fast charging. Replaced third-party wall adapter with official Acme Charger 45W to reach baseline 3500mAh charging speed."
+  },
+  {
+    "id": "TCK-1005",
+    "product": "AcmePhone 12",
+    "category": "troubleshooting",
+    "symptom": "Bluetooth dropping intermittently",
+    "question": "How do I fix Bluetooth disconnecting on AcmePhone 12?",
+    "resolution": "Advised user to reset network settings under Settings -> System -> Reset -> Reset Bluetooth & Wi-Fi. Firmware update v2.1 also resolved packet drops."
+  },
+  {
+    "id": "TCK-1006",
+    "product": "AcmePhone 13",
+    "category": "warranty",
+    "symptom": "Cracked screen replacement inquiry",
+    "question": "What is covered under the 2-year warranty for AcmePhone 13?",
+    "resolution": "Clarified that AcmePhone 13 comes with a standard 2-year manufacturer warranty covering internal hardware defects and battery failure. Accidental screen damage requires AcmeCare add-on."
+  },
+  {
+    "id": "TCK-1007",
+    "product": "NovaPhone X",
+    "category": "compatibility",
+    "symptom": "MagSafe/Magnetic stand detachment",
+    "question": "Can I use AcmeWidget Pro with NovaPhone X?",
+    "resolution": "Customer D reported that AcmeWidget Pro cannot dock or pair with NovaPhone X due to proprietary coil misalignment and incompatible protocol. AcmeWidget Pro is incompatible with NovaPhone X."
+  },
+  {
+    "id": "TCK-1008",
+    "product": "NovaPhone Pro",
+    "category": "feature inquiry",
+    "symptom": "Fast charging speed inquiry",
+    "question": "What fast charging standard does NovaPhone Pro support?",
+    "resolution": "NovaPhone Pro features 4600mAh battery with 45W USB-C Fast Charging. When paired with Nova Fast Charger 65W, it reaches 50% charge in 18 minutes."
+  },
+  {
+    "id": "TCK-1009",
+    "product": "Stellar 9",
+    "category": "troubleshooting",
+    "symptom": "Smartwatch app sync failure",
+    "question": "Why won't Acme SmartWatch 2 sync with Stellar 9?",
+    "resolution": "Stellar 9 uses Bluetooth v4.2 which does not support the BLE 5.0 protocol required by Acme SmartWatch 2. The devices are incompatible."
+  },
+  {
+    "id": "TCK-1010",
+    "product": "Stellar 10",
+    "category": "feature inquiry",
+    "symptom": "Battery capacity verification",
+    "question": "What is the battery size for Stellar 10?",
+    "resolution": "Stellar 10 comes equipped with a 4200mAh battery supporting 30W USB-C fast charging and lasts up to 18 hours of continuous video playback."
+  },
+  {
+    "id": "TCK-1011",
+    "product": "Apex 5",
+    "category": "compatibility",
+    "symptom": "Screen protector alignment issue",
+    "question": "Does Apex Screen Guard fit Apex 5?",
+    "resolution": "Customer E confirmed Apex Screen Guard 9H tempered glass fits Apex 5 perfectly with edge-to-edge protection."
+  },
+  {
+    "id": "TCK-1012",
+    "product": "Apex 6",
+    "category": "warranty",
+    "symptom": "Battery health claim",
+    "question": "Is battery degradation covered under warranty for Apex 6?",
+    "resolution": "Apex 6 includes a 2-year warranty. If battery capacity falls below 80% within the 2-year period, free replacement is provided."
+  },
+  {
+    "id": "TCK-1013",
+    "product": "Zenith Ultra",
+    "category": "feature inquiry",
+    "symptom": "Charging wattage details",
+    "question": "How fast does Zenith Ultra charge?",
+    "resolution": "Zenith Ultra supports ultra-fast 80W USB-C charging, fully replenishing its 5200mAh battery in approximately 28 minutes."
+  },
+  {
+    "id": "TCK-1014",
+    "product": "Acme Wireless Buds",
+    "category": "troubleshooting",
+    "symptom": "One earbud silent",
+    "question": "Left earbud of Acme Wireless Buds has no sound. How to fix?",
+    "resolution": "Instructed customer to place both earbuds in charging case, hold back button for 10 seconds until LED flashes red and white to factory reset."
+  },
+  {
+    "id": "TCK-1015",
+    "product": "Nova Magnetic Stand",
+    "category": "compatibility",
+    "symptom": "Magnet strength test on AcmePhone 11",
+    "question": "Does Nova Magnetic Stand hold AcmePhone 11?",
+    "resolution": "AcmePhone 11 lacks internal magnet array required for Nova Magnetic Stand. Nova Magnetic Stand is incompatible with AcmePhone 11."
+  },
+  {
+    "id": "TCK-1016",
+    "product": "Acme Charger 45W",
+    "category": "troubleshooting",
+    "symptom": "Charger getting warm",
+    "question": "Is it normal for Acme Charger 45W to get warm during fast charge?",
+    "resolution": "Yes, ambient heat up to 45C during 45W fast charging is normal. Thermal protection auto-throttles if safe limit is exceeded."
+  },
+  {
+    "id": "TCK-1017",
+    "product": "AcmePhone 14",
+    "category": "feature inquiry",
+    "symptom": "Camera and Bluetooth specs",
+    "question": "What Bluetooth version does AcmePhone 14 use?",
+    "resolution": "AcmePhone 14 operates on Bluetooth v5.3 with dual-audio transmission and lower latency."
+  },
+  {
+    "id": "TCK-1018",
+    "product": "Zenith Earbuds",
+    "category": "compatibility",
+    "symptom": "High resolution codec support on NovaPhone Pro",
+    "question": "Do Zenith Earbuds work with NovaPhone Pro?",
+    "resolution": "Customer F confirmed Zenith Earbuds stream Hi-Res audio over LDAC when connected to NovaPhone Pro."
+  },
+  {
+    "id": "TCK-1019",
+    "product": "Stellar PowerBank",
+    "category": "general",
+    "symptom": "Airline travel compliance",
+    "question": "Can I bring Stellar PowerBank on an airplane?",
+    "resolution": "Stellar PowerBank has 20000mAh (74Wh) capacity, which is below the 100Wh TSA limit for carry-on luggage."
+  },
+  {
+    "id": "TCK-1020",
+    "product": "Acme SmartWatch 2",
+    "category": "troubleshooting",
+    "symptom": "Heart rate sensor green light staying on",
+    "question": "Why is the green sensor light on Acme SmartWatch 2 always flashing?",
+    "resolution": "Continuous HR tracking mode is active. Disable in Settings -> Health -> HR Monitoring -> Smart Mode."
+  },
+  {
+    "id": "TCK-1021",
+    "product": "AcmeWidget Pro",
+    "category": "compatibility",
+    "symptom": "Compatibility inquiry with AcmePhone 14",
+    "question": "Is AcmeWidget Pro compatible with AcmePhone 14?",
+    "resolution": "Customer G successfully used AcmeWidget Pro with AcmePhone 14. Wireless charging and magnetic alignment work seamlessly."
+  },
+  {
+    "id": "TCK-1022",
+    "product": "AcmePhone 12",
+    "category": "warranty",
+    "symptom": "Port loose contact warranty claim",
+    "question": "Does 1-year warranty cover loose USB-C port on AcmePhone 12?",
+    "resolution": "Yes, physical component failure within 1 year without water damage is covered under standard warranty."
+  },
+  {
+    "id": "TCK-1023",
+    "product": "Nova Case Pro",
+    "category": "general",
+    "symptom": "Case cleaning guidelines",
+    "question": "How to clean discolored Nova Case Pro?",
+    "resolution": "Clean with mild warm soapy water or isopropyl alcohol wipe. Do not submerge in harsh chemicals."
+  },
+  {
+    "id": "TCK-1024",
+    "product": "Zenith One",
+    "category": "troubleshooting",
+    "symptom": "Screen freeze on boot",
+    "question": "Zenith One stuck on logo on startup. How to reboot?",
+    "resolution": "Press and hold Power + Volume Down buttons simultaneously for 12 seconds to perform force reboot."
+  },
+  {
+    "id": "TCK-1025",
+    "product": "Apex 5",
+    "category": "compatibility",
+    "symptom": "AcmeWidget Pro connection attempt",
+    "question": "Can I use AcmeWidget Pro with Apex 5?",
+    "resolution": "Customer H tried pairing AcmeWidget Pro with Apex 5. Device failed to recognize wireless induction coil. AcmeWidget Pro is incompatible with Apex 5."
+  },
+  {
+    "id": "TCK-1026",
+    "product": "Acme Type-C Cable",
+    "category": "feature inquiry",
+    "symptom": "Data transfer rate query",
+    "question": "What is the speed of Acme Type-C Cable?",
+    "resolution": "Acme Type-C Cable supports USB 3.2 Gen 2 speed up to 10Gbps and power delivery up to 100W."
+  },
+  {
+    "id": "TCK-1027",
+    "product": "Acme Car Mount",
+    "category": "general",
+    "symptom": "Air vent compatibility",
+    "question": "Does Acme Car Mount fit horizontal air vents?",
+    "resolution": "Yes, Acme Car Mount has adjustable rubberized vent clips designed for horizontal and vertical vents."
+  },
+  {
+    "id": "TCK-1028",
+    "product": "Nova Fast Charger",
+    "category": "feature inquiry",
+    "symptom": "Dual port output distribution",
+    "question": "How is power split on Nova Fast Charger 65W dual ports?",
+    "resolution": "When single port is used output is 65W. When both USB-C ports are used, output splits 45W + 20W."
+  },
+  {
+    "id": "TCK-1029",
+    "product": "AcmePhone 11",
+    "category": "feature inquiry",
+    "symptom": "Port specification inquiry",
+    "question": "What port type does AcmePhone 11 have?",
+    "resolution": "AcmePhone 11 features a Micro-USB port for charging and data transfer."
+  },
+  {
+    "id": "TCK-1030",
+    "product": "AcmePhone 13",
+    "category": "troubleshooting",
+    "symptom": "Wi-Fi 6 dropouts",
+    "question": "AcmePhone 13 keeps disconnecting from 5GHz Wi-Fi",
+    "resolution": "Updated router firmware and changed channel width to 80MHz on AcmePhone 13 settings to resolve disconnects."
+  },
+  {
+    "id": "TCK-1031",
+    "product": "Stellar 9",
+    "category": "warranty",
+    "symptom": "Stellar 9 battery replacement policy",
+    "question": "How long is Stellar 9 covered under warranty?",
+    "resolution": "Stellar 9 is covered by a 1-Year limited manufacturer warranty."
+  },
+  {
+    "id": "TCK-1032",
+    "product": "Zenith Ultra",
+    "category": "compatibility",
+    "symptom": "Acme SmartWatch 2 pairing check",
+    "question": "Does Acme SmartWatch 2 work with Zenith Ultra?",
+    "resolution": "Customer I confirmed Acme SmartWatch 2 pairs seamlessly with Zenith Ultra over Bluetooth v5.3."
+  },
+  {
+    "id": "TCK-1033",
+    "product": "Acme Wireless Buds",
+    "category": "compatibility",
+    "symptom": "Pairing test with AcmePhone 11",
+    "question": "Will Acme Wireless Buds work with AcmePhone 11?",
+    "resolution": "Customer J reported latency and dropped connections due to Bluetooth v4.2 on AcmePhone 11. Acme Wireless Buds are incompatible with AcmePhone 11."
+  },
+  {
+    "id": "TCK-1034",
+    "product": "Apex 6",
+    "category": "feature inquiry",
+    "symptom": "Battery capacity spec",
+    "question": "What is the battery size of Apex 6?",
+    "resolution": "Apex 6 comes with a 4400mAh battery supporting 33W fast charging."
+  },
+  {
+    "id": "TCK-1035",
+    "product": "NovaPhone X",
+    "category": "warranty",
+    "symptom": "Warranty duration inquiry",
+    "question": "What warranty period comes with NovaPhone X?",
+    "resolution": "NovaPhone X includes a standard 1-Year manufacturer warranty."
+  },
+  {
+    "id": "TCK-1036",
+    "product": "AcmePhone 12",
+    "category": "feature inquiry",
+    "symptom": "Battery capacity inquiry",
+    "question": "What battery capacity does AcmePhone 12 have?",
+    "resolution": "AcmePhone 12 features a 4000mAh battery with 30W fast charging support."
+  },
+  {
+    "id": "TCK-1037",
+    "product": "Nova Magnetic Stand",
+    "category": "compatibility",
+    "symptom": "Compatibility test with AcmePhone 12",
+    "question": "Is Nova Magnetic Stand compatible with AcmePhone 12?",
+    "resolution": "AcmePhone 12 lacks the magnetic alignment ring necessary for Nova Magnetic Stand. Nova Magnetic Stand is incompatible with AcmePhone 12."
+  },
+  {
+    "id": "TCK-1038",
+    "product": "Stellar 10",
+    "category": "troubleshooting",
+    "symptom": "Overheating while gaming",
+    "question": "Why does Stellar 10 get hot during heavy gaming?",
+    "resolution": "Enable Performance Mode in Game Optimizer settings to adjust refresh rate and throttle heat accumulation."
+  },
+  {
+    "id": "TCK-1039",
+    "product": "Zenith One",
+    "category": "compatibility",
+    "symptom": "AcmeWidget Pro test",
+    "question": "Can Zenith One use AcmeWidget Pro?",
+    "resolution": "AcmeWidget Pro failed to authorize wireless power sync with Zenith One. AcmeWidget Pro is incompatible with Zenith One."
+  },
+  {
+    "id": "TCK-1040",
+    "product": "AcmePhone 14",
+    "category": "warranty",
+    "symptom": "Warranty details for flagship phone",
+    "question": "How long is the warranty on AcmePhone 14?",
+    "resolution": "AcmePhone 14 comes with a full 2-Year global manufacturer warranty."
+  }
+]

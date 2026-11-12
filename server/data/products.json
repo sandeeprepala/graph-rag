@@ -1,0 +1,335 @@
+[
+  {
+    "id": "prod-101",
+    "name": "AcmePhone 11",
+    "category": "Phone",
+    "price": 599,
+    "features": [
+      { "name": "Battery", "value": "3500mAh" },
+      { "name": "Port Type", "value": "Micro-USB" },
+      { "name": "Bluetooth", "value": "v4.2" },
+      { "name": "Warranty", "value": "1 Year" },
+      { "name": "Fast Charging", "value": "Not Supported" }
+    ],
+    "compatibilities": ["Acme Charger 45W", "Acme Type-C Cable"],
+    "incompatibilities": ["AcmeWidget Pro", "Nova Magnetic Stand", "Acme Wireless Buds"]
+  },
+  {
+    "id": "prod-102",
+    "name": "AcmePhone 12",
+    "category": "Phone",
+    "price": 799,
+    "features": [
+      { "name": "Battery", "value": "4000mAh" },
+      { "name": "Port Type", "value": "USB-C" },
+      { "name": "Bluetooth", "value": "v5.1" },
+      { "name": "Warranty", "value": "1 Year" },
+      { "name": "Fast Charging", "value": "Supported (30W)" }
+    ],
+    "compatibilities": ["AcmeWidget Pro", "Acme Charger 45W", "Acme Wireless Buds", "Acme Type-C Cable"],
+    "incompatibilities": ["Nova Magnetic Stand"]
+  },
+  {
+    "id": "prod-103",
+    "name": "AcmePhone 13",
+    "category": "Phone",
+    "price": 999,
+    "features": [
+      { "name": "Battery", "value": "4500mAh" },
+      { "name": "Port Type", "value": "USB-C" },
+      { "name": "Bluetooth", "value": "v5.3" },
+      { "name": "Warranty", "value": "2 Years" },
+      { "name": "Fast Charging", "value": "Supported (45W)" }
+    ],
+    "compatibilities": ["AcmeWidget Pro", "Acme Charger 45W", "Acme Wireless Buds", "Acme SmartWatch 2", "Nova Magnetic Stand"],
+    "incompatibilities": []
+  },
+  {
+    "id": "prod-104",
+    "name": "AcmePhone 14",
+    "category": "Phone",
+    "price": 1199,
+    "features": [
+      { "name": "Battery", "value": "5000mAh" },
+      { "name": "Port Type", "value": "USB-C" },
+      { "name": "Bluetooth", "value": "v5.3" },
+      { "name": "Warranty", "value": "2 Years" },
+      { "name": "Fast Charging", "value": "Supported (65W)" }
+    ],
+    "compatibilities": ["AcmeWidget Pro", "Acme Charger 45W", "Acme Wireless Buds", "Acme SmartWatch 2", "Nova Magnetic Stand"],
+    "incompatibilities": []
+  },
+  {
+    "id": "prod-105",
+    "name": "NovaPhone X",
+    "category": "Phone",
+    "price": 699,
+    "features": [
+      { "name": "Battery", "value": "3800mAh" },
+      { "name": "Port Type", "value": "USB-C" },
+      { "name": "Bluetooth", "value": "v5.0" },
+      { "name": "Warranty", "value": "1 Year" },
+      { "name": "Fast Charging", "value": "Supported (25W)" }
+    ],
+    "compatibilities": ["Nova Case Pro", "Nova Fast Charger", "Nova Magnetic Stand"],
+    "incompatibilities": ["AcmeWidget Pro"]
+  },
+  {
+    "id": "prod-106",
+    "name": "NovaPhone Pro",
+    "category": "Phone",
+    "price": 899,
+    "features": [
+      { "name": "Battery", "value": "4600mAh" },
+      { "name": "Port Type", "value": "USB-C" },
+      { "name": "Bluetooth", "value": "v5.2" },
+      { "name": "Warranty", "value": "2 Years" },
+      { "name": "Fast Charging", "value": "Supported (45W)" }
+    ],
+    "compatibilities": ["Nova Case Pro", "Nova Fast Charger", "Nova Magnetic Stand", "Zenith Earbuds"],
+    "incompatibilities": []
+  },
+  {
+    "id": "prod-107",
+    "name": "Stellar 9",
+    "category": "Phone",
+    "price": 499,
+    "features": [
+      { "name": "Battery", "value": "3200mAh" },
+      { "name": "Port Type", "value": "USB-C" },
+      { "name": "Bluetooth", "value": "v4.2" },
+      { "name": "Warranty", "value": "1 Year" },
+      { "name": "Fast Charging", "value": "Not Supported" }
+    ],
+    "compatibilities": ["Stellar PowerBank"],
+    "incompatibilities": ["AcmeWidget Pro", "Acme SmartWatch 2"]
+  },
+  {
+    "id": "prod-108",
+    "name": "Stellar 10",
+    "category": "Phone",
+    "price": 649,
+    "features": [
+      { "name": "Battery", "value": "4200mAh" },
+      { "name": "Port Type", "value": "USB-C" },
+      { "name": "Bluetooth", "value": "v5.1" },
+      { "name": "Warranty", "value": "1 Year" },
+      { "name": "Fast Charging", "value": "Supported (30W)" }
+    ],
+    "compatibilities": ["Stellar PowerBank", "Acme Wireless Buds"],
+    "incompatibilities": []
+  },
+  {
+    "id": "prod-109",
+    "name": "Apex 5",
+    "category": "Phone",
+    "price": 549,
+    "features": [
+      { "name": "Battery", "value": "3600mAh" },
+      { "name": "Port Type", "value": "USB-C" },
+      { "name": "Bluetooth", "value": "v5.0" },
+      { "name": "Warranty", "value": "1 Year" },
+      { "name": "Fast Charging", "value": "Supported (18W)" }
+    ],
+    "compatibilities": ["Apex Screen Guard", "Acme Charger 45W"],
+    "incompatibilities": ["AcmeWidget Pro"]
+  },
+  {
+    "id": "prod-110",
+    "name": "Apex 6",
+    "category": "Phone",
+    "price": 749,
+    "features": [
+      { "name": "Battery", "value": "4400mAh" },
+      { "name": "Port Type", "value": "USB-C" },
+      { "name": "Bluetooth", "value": "v5.2" },
+      { "name": "Warranty", "value": "2 Years" },
+      { "name": "Fast Charging", "value": "Supported (33W)" }
+    ],
+    "compatibilities": ["Apex Screen Guard", "Acme Charger 45W", "Acme Wireless Buds"],
+    "incompatibilities": []
+  },
+  {
+    "id": "prod-111",
+    "name": "Zenith One",
+    "category": "Phone",
+    "price": 849,
+    "features": [
+      { "name": "Battery", "value": "4300mAh" },
+      { "name": "Port Type", "value": "USB-C" },
+      { "name": "Bluetooth", "value": "v5.2" },
+      { "name": "Warranty", "value": "1 Year" },
+      { "name": "Fast Charging", "value": "Supported (40W)" }
+    ],
+    "compatibilities": ["Zenith Earbuds", "Nova Magnetic Stand"],
+    "incompatibilities": ["AcmeWidget Pro"]
+  },
+  {
+    "id": "prod-112",
+    "name": "Zenith Ultra",
+    "category": "Phone",
+    "price": 1299,
+    "features": [
+      { "name": "Battery", "value": "5200mAh" },
+      { "name": "Port Type", "value": "USB-C" },
+      { "name": "Bluetooth", "value": "v5.3" },
+      { "name": "Warranty", "value": "3 Years" },
+      { "name": "Fast Charging", "value": "Supported (80W)" }
+    ],
+    "compatibilities": ["Zenith Earbuds", "Nova Magnetic Stand", "Acme SmartWatch 2"],
+    "incompatibilities": []
+  },
+  {
+    "id": "prod-201",
+    "name": "AcmeWidget Pro",
+    "category": "Accessory",
+    "price": 149,
+    "features": [
+      { "name": "Connection", "value": "Bluetooth v5.1+" },
+      { "name": "Power Output", "value": "15W Wireless" },
+      { "name": "Warranty", "value": "1 Year" }
+    ],
+    "compatibilities": ["AcmePhone 12", "AcmePhone 13", "AcmePhone 14"],
+    "incompatibilities": ["AcmePhone 11", "NovaPhone X", "Stellar 9", "Apex 5", "Zenith One"]
+  },
+  {
+    "id": "prod-202",
+    "name": "Acme Charger 45W",
+    "category": "Accessory",
+    "price": 49,
+    "features": [
+      { "name": "Power Output", "value": "45W Fast Charge" },
+      { "name": "Port", "value": "USB-C" },
+      { "name": "Warranty", "value": "1 Year" }
+    ],
+    "compatibilities": ["AcmePhone 11", "AcmePhone 12", "AcmePhone 13", "AcmePhone 14", "Apex 5", "Apex 6"],
+    "incompatibilities": []
+  },
+  {
+    "id": "prod-203",
+    "name": "Acme Wireless Buds",
+    "category": "Accessory",
+    "price": 129,
+    "features": [
+      { "name": "ANC", "value": "Active Noise Cancellation" },
+      { "name": "Battery", "value": "24h with case" },
+      { "name": "Warranty", "value": "1 Year" }
+    ],
+    "compatibilities": ["AcmePhone 12", "AcmePhone 13", "AcmePhone 14", "Stellar 10", "Apex 6"],
+    "incompatibilities": ["AcmePhone 11"]
+  },
+  {
+    "id": "prod-204",
+    "name": "Acme SmartWatch 2",
+    "category": "Accessory",
+    "price": 249,
+    "features": [
+      { "name": "Display", "value": "1.4 inch AMOLED" },
+      { "name": "Sensors", "value": "Heart Rate & SpO2" },
+      { "name": "Warranty", "value": "2 Years" }
+    ],
+    "compatibilities": ["AcmePhone 13", "AcmePhone 14", "Zenith Ultra"],
+    "incompatibilities": ["Stellar 9"]
+  },
+  {
+    "id": "prod-205",
+    "name": "Nova Case Pro",
+    "category": "Accessory",
+    "price": 39,
+    "features": [
+      { "name": "Material", "value": "Polycarbonate" },
+      { "name": "Protection", "value": "Drop test 10ft" },
+      { "name": "Warranty", "value": "Lifetime" }
+    ],
+    "compatibilities": ["NovaPhone X", "NovaPhone Pro"],
+    "incompatibilities": []
+  },
+  {
+    "id": "prod-206",
+    "name": "Nova Fast Charger",
+    "category": "Accessory",
+    "price": 59,
+    "features": [
+      { "name": "Power Output", "value": "65W GaN" },
+      { "name": "Port", "value": "Dual USB-C" },
+      { "name": "Warranty", "value": "1 Year" }
+    ],
+    "compatibilities": ["NovaPhone X", "NovaPhone Pro"],
+    "incompatibilities": []
+  },
+  {
+    "id": "prod-207",
+    "name": "Nova Magnetic Stand",
+    "category": "Accessory",
+    "price": 79,
+    "features": [
+      { "name": "Mount Type", "value": "Magnetic Array" },
+      { "name": "Rotation", "value": "360 degrees" },
+      { "name": "Warranty", "value": "1 Year" }
+    ],
+    "compatibilities": ["AcmePhone 13", "AcmePhone 14", "NovaPhone X", "NovaPhone Pro", "Zenith One", "Zenith Ultra"],
+    "incompatibilities": ["AcmePhone 11", "AcmePhone 12"]
+  },
+  {
+    "id": "prod-208",
+    "name": "Stellar PowerBank",
+    "category": "Accessory",
+    "price": 69,
+    "features": [
+      { "name": "Capacity", "value": "20000mAh" },
+      { "name": "Ports", "value": "2x USB-A, 1x USB-C" },
+      { "name": "Warranty", "value": "1 Year" }
+    ],
+    "compatibilities": ["Stellar 9", "Stellar 10"],
+    "incompatibilities": []
+  },
+  {
+    "id": "prod-209",
+    "name": "Apex Screen Guard",
+    "category": "Accessory",
+    "price": 25,
+    "features": [
+      { "name": "Material", "value": "Tempered Glass 9H" },
+      { "name": "Warranty", "value": "6 Months" }
+    ],
+    "compatibilities": ["Apex 5", "Apex 6"],
+    "incompatibilities": []
+  },
+  {
+    "id": "prod-210",
+    "name": "Zenith Earbuds",
+    "category": "Accessory",
+    "price": 119,
+    "features": [
+      { "name": "Audio", "value": "Hi-Res Wireless" },
+      { "name": "Warranty", "value": "1 Year" }
+    ],
+    "compatibilities": ["NovaPhone Pro", "Zenith One", "Zenith Ultra"],
+    "incompatibilities": []
+  },
+  {
+    "id": "prod-211",
+    "name": "Acme Car Mount",
+    "category": "Accessory",
+    "price": 35,
+    "features": [
+      { "name": "Mounting", "value": "Air Vent Clip" },
+      { "name": "Warranty", "value": "1 Year" }
+    ],
+    "compatibilities": ["AcmePhone 11", "AcmePhone 12", "AcmePhone 13", "AcmePhone 14"],
+    "incompatibilities": []
+  },
+  {
+    "id": "prod-212",
+    "name": "Acme Type-C Cable",
+    "category": "Accessory",
+    "price": 19,
+    "features": [
+      { "name": "Length", "value": "2 meters" },
+      { "name": "Transfer Speed", "value": "10Gbps" },
+      { "name": "Warranty", "value": "1 Year" }
+    ],
+    "compatibilities": ["AcmePhone 11", "AcmePhone 12", "AcmePhone 13", "AcmePhone 14"],
+    "incompatibilities": []
+  }
+]

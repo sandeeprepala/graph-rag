@@ -1,0 +1,9 @@
+# Ignore all node_modules directories at any depth
+**/node_modules/
+
+# Ignore all .env files and environment variations (e.g., .env.local, .env.production)
+**/.env
+**/.env.*
+
+# Keep your safe template tracked
+!**/.env.example
