@@ -55,6 +55,10 @@ export async function generateText(systemInstruction, prompt) {
 
     // Specific error handling for rate limits, token exhaustion, or 429 errors
     const errStr = err.message ? err.message.toLowerCase() : '';
+    if (provider === 'gemini' && errStr.includes('reported as leaked')) {
+      return '⚠️ Gemini rejected this API key because it was reported as leaked. Revoke it in Google AI Studio, create a new key, and update GEMINI_API_KEY in your .env file.';
+    }
+
     if (errStr.includes('429') || errStr.includes('resource_exhausted') || errStr.includes('quota') || errStr.includes('rate limit') || errStr.includes('token')) {
       return `⚠️ LLM Rate Limit Exceeded: The API quota or token limit has been completed for this provider. Please upgrade your LLM tier or try again later.`;
     }

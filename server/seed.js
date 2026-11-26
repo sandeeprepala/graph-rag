@@ -124,6 +124,7 @@ async function seed() {
 
   } catch (err) {
     console.error('Error during seeding:', err);
+    process.exitCode = 1;
   } finally {
     await closeDriver();
   }

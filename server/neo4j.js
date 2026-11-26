@@ -9,10 +9,22 @@ const __dirname = path.dirname(__filename);
 dotenv.config({ path: path.join(__dirname, '.env') });
 dotenv.config({ path: path.join(__dirname, '..', '.env') });
 
-const uri = process.env.NEO4J_URI || 'neo4j+s://8f767200.databases.neo4j.io';
-const user = process.env.NEO4J_USER || process.env.NEO4J_USERNAME || '8f767200';
-const password = process.env.NEO4J_PASSWORD || '5xSc2f-CDBYb4P_uiYGTfDwUMtHUnhFFewZ5UYOoT08';
-const database = process.env.NEO4J_DATABASE || '8f767200';
+const uri = process.env.NEO4J_URI?.trim();
+const user = (process.env.NEO4J_USER || process.env.NEO4J_USERNAME)?.trim();
+const password = process.env.NEO4J_PASSWORD?.trim();
+const database = process.env.NEO4J_DATABASE?.trim() || 'neo4j';
+
+const missingSettings = [
+  !uri && 'NEO4J_URI',
+  !user && 'NEO4J_USER',
+  !password && 'NEO4J_PASSWORD',
+].filter(Boolean);
+
+if (missingSettings.length > 0) {
+  throw new Error(
+    `Missing Neo4j configuration: ${missingSettings.join(', ')}. Set these in the project .env or server/.env file.`
+  );
+}
 
 export const driver = neo4j.driver(uri, neo4j.auth.basic(user, password));
 

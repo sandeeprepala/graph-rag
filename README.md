@@ -5,20 +5,24 @@ Graph-Enhanced Retrieval-Augmented Generation (KG-RAG) QA System for E-Commerce 
 ## Setup & Run Instructions
 
 ### 1. Configure Neo4j Aura Database
-Create a free Neo4j Aura Instance or use existing credentials. Update `server/.env`:
+Create or start a Neo4j Aura instance and copy its connection URI and credentials from the Aura console. Copy `.env.example` to `.env` and replace the placeholders, or put the values in `server/.env`:
 ```env
-NEO4J_URI=neo4j+s://8f767200.databases.neo4j.io
-NEO4J_USER=8f767200
-NEO4J_PASSWORD=5xSc2f-CDBYb4P_uiYGTfDwUMtHUnhFFewZ5UYOoT08
-NEO4J_DATABASE=8f767200
+NEO4J_URI=neo4j+s://<your-instance-id>.databases.neo4j.io
+NEO4J_USER=neo4j
+NEO4J_PASSWORD=<your-aura-password>
+NEO4J_DATABASE=neo4j
 ```
+Use the exact URI and username shown for your instance; the database name for a standard Aura instance is usually `neo4j`. Confirm the instance is running in Aura. If traversal reports that no routing servers are available, verify the URI, instance status, and network access.
+
+If you previously used credentials committed in this repository, rotate the Neo4j password in Aura and update your local `.env`.
 
 ### 2. Add LLM API Key (Gemini or OpenAI)
-In `server/.env`, set `LLM_PROVIDER` and your API key:
+In `.env` or `server/.env`, set `LLM_PROVIDER` and your API key:
 ```env
 LLM_PROVIDER=gemini
 GEMINI_API_KEY=your_gemini_api_key_here
 ```
+(If Google reports the key as leaked, revoke it in Google AI Studio, create a replacement key, and update `GEMINI_API_KEY`. Do not reuse the rejected key.)
 *(If no API key is set, built-in intelligent fallback synthesis will handle responses).*
 
 ### 3. Install Dependencies
