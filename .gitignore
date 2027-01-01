@@ -7,3 +7,14 @@
 
 # Keep your safe template tracked
 !**/.env.example
+
+# Ignore raw datasets and large generated processed/embedding artifacts
+dataset/*.jsonl
+*.jsonl
+server/data/processed/
+server/data/evalResults.json
+server/data/personalizationEvalResults.json
+server/client/
+nlp_service/.venv/
+nlp_service/models/
+nlp_service/data/*.json

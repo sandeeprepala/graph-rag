@@ -1,55 +1,48 @@
 # KG-RAG E-Commerce Support
 
-Graph-Enhanced Retrieval-Augmented Generation (KG-RAG) QA System for E-Commerce Customer Support.
+Graph-Enhanced Retrieval-Augmented Generation (KG-RAG) QA & Personalized E-Commerce Platform for Customer Support, inspired by **arXiv:2509.14267** (*Graph-Enhanced Retrieval-Augmented Question Answering for E-Commerce Customer Support*) and powered by the **Amazon Electronics** product metadata and customer reviews datasets (`dataset/meta_Electronics.jsonl` & `dataset/Electronics.jsonl`), **Neo4j**, **MongoDB**, **MiniSearch (BM25)**, **Sentence Transformers (`all-MiniLM-L6-v2`)**, and **Gemini / OpenAI**.
 
-## Setup & Run Instructions
+*(Note: Customer reviews represent user-reported experiences and suggestions, and are not equivalent to verified historical support tickets.)*
 
-### 1. Configure Neo4j Aura Database
-Create or start a Neo4j Aura instance and copy its connection URI and credentials from the Aura console. Copy `.env.example` to `.env` and replace the placeholders, or put the values in `server/.env`:
+See [PROJECT_GUIDE.md](./PROJECT_GUIDE.md) for full architecture, schema, and research details.
+
+Google Drive link - https://drive.google.com/drive/folders/1h9cF0yTAofV3xl-PJ6dTtoZOsnYTjhM0?usp=sharing  ( contains all details about this project )
+
+## Quick Start
+
+### 1. Configure Environment
+- `MONGODB_URI` & `JWT_SECRET` for customer authentication, cart, and simulated orders (MongoDB Atlas or local MongoDB).
+- `NEO4J_URI`, `NEO4J_USER`, `NEO4J_PASSWORD` for Neo4j Aura.
+- `GEMINI_API_KEY` or `OPENAI_API_KEY` for LLM synthesis.
 ```env
 NEO4J_URI=neo4j+s://<your-instance-id>.databases.neo4j.io
 NEO4J_USER=neo4j
 NEO4J_PASSWORD=<your-aura-password>
 NEO4J_DATABASE=neo4j
-```
-Use the exact URI and username shown for your instance; the database name for a standard Aura instance is usually `neo4j`. Confirm the instance is running in Aura. If traversal reports that no routing servers are available, verify the URI, instance status, and network access.
-
-If you previously used credentials committed in this repository, rotate the Neo4j password in Aura and update your local `.env`.
-
-### 2. Add LLM API Key (Gemini or OpenAI)
-In `.env` or `server/.env`, set `LLM_PROVIDER` and your API key:
-```env
 LLM_PROVIDER=gemini
-GEMINI_API_KEY=your_gemini_api_key_here
+GEMINI_API_KEY=<your-gemini-api-key>
 ```
-(If Google reports the key as leaked, revoke it in Google AI Studio, create a replacement key, and update `GEMINI_API_KEY`. Do not reuse the rejected key.)
-*(If no API key is set, built-in intelligent fallback synthesis will handle responses).*
 
-### 3. Install Dependencies
+### 2. Install Dependencies
 ```bash
 npm install
 npm --prefix client install
 ```
 
-### 4. Seed the Knowledge Graph
+### 3. Run Offline Knowledge Processing
 ```bash
-npm run seed
+npm run preprocess      # Streams metadata & reviews -> server/data/processed/
+npm run validate        # Verify data quality, node/rel counts & evidence samples
+npm run index           # Generates/updates persisted all-MiniLM-L6-v2 embeddings
+npm run seed            # Batched ingestion into Neo4j Aura
+npm run benchmark:gen   # Generates 100 verifiable benchmark questions
 ```
 
-### 5. Run Server and Client
-In terminal 1 (Server):
+### 4. Run Server, Client & Tests
 ```bash
-npm run server
+npm test                # Run automated unit/integration tests
+npm run server          # Start Express API (http://localhost:5000)
+npm run client          # Start React UI (http://localhost:3000)
+npm run evaluate                  # Run 5-method benchmark evaluation
+npm run evaluate:personalization  # Run personalization retrieval evaluation
 ```
-
-In terminal 2 (Client):
-```bash
-npm run client
-```
-
-### 6. Benchmark Evaluation
-To evaluate all 5 methods (`ours`, `llm_only`, `standard_rag`, `kg_only`, `hybrid`):
-```bash
-npm run evaluate
-```
-Or click the **Benchmark Evaluation** tab in the web user interface.

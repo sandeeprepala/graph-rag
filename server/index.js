@@ -1,53 +1,93 @@
 import express from 'express';
 import cors from 'cors';
-import dotenv from 'dotenv';
 import fs from 'fs';
 import path from 'path';
-import { fileURLToPath } from 'url';
 
+import { config, validateEnv } from './config.js';
+import { verifyConnectivity } from './neo4j.js';
+import { connectMongo, getMongoStatus } from './db/mongo.js';
+import { initCatalogStore } from './catalogStore.js';
 import { initEntityCache } from './queryUnderstanding.js';
-import { initRetrievalIndex } from './retrieval.js';
+import { initRetrievalIndex, getRetrievalStatus } from './retrieval.js';
 import { processQuestion } from './synthesis.js';
-import { runEvaluation } from './evaluate.js';
+import {
+  runRetrievalEvaluation,
+  getRetrievalEvalStatus,
+  getSavedRetrievalEvalResults,
+  exportRetrievalEvalCsv,
+} from './retrievalEval.js';
+import { getLLMStatus } from './llm.js';
+import { optionalAuth } from './middleware/auth.js';
 
-dotenv.config();
+import authRoutes from './routes/auth.js';
+import catalogRoutes from './routes/catalog.js';
+import cartRoutes from './routes/cart.js';
+import orderRoutes from './routes/orders.js';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const feedbackFile = path.join(__dirname, 'data', 'feedback.json');
+const feedbackFile = path.join(config.dataDir, 'feedback.json');
 
 const app = express();
 app.use(cors());
 app.use(express.json());
 
-// In-memory feedback storage initialized from disk
 let feedbackList = [];
 if (fs.existsSync(feedbackFile)) {
   try {
     feedbackList = JSON.parse(fs.readFileSync(feedbackFile, 'utf8'));
-  } catch (e) {
+  } catch {
     feedbackList = [];
   }
 }
 
-// Initialize Indexes on Startup
 async function initServer() {
-  console.log('⚡ Initializing KG-RAG Server...');
+  console.log('⚡ Initializing graph-rag Server...');
+  const envCheck = validateEnv();
+  envCheck.warnings.forEach(w => console.warn(`⚠️ [config] ${w}`));
+
+  initCatalogStore();
+  await connectMongo();
+
+  const neo4jStatus = await verifyConnectivity();
+  if (neo4jStatus.ok) {
+    console.log('✅ Neo4j Aura connectivity verified.');
+  } else {
+    console.warn(`⚠️ ${neo4jStatus.error} (Local processed KG fallback remains active.)`);
+  }
+
   await initEntityCache();
   await initRetrievalIndex();
   console.log('✅ Server indexes ready.');
 }
 
-// POST /api/ask
-app.post('/api/ask', async (req, res) => {
+app.get('/api/health', (req, res) => {
+  res.json({
+    ok: true,
+    dataMode: config.dataMode,
+    mongo: getMongoStatus(),
+    llm: getLLMStatus(),
+    retrieval: getRetrievalStatus(),
+  });
+});
+
+// Customer Auth, Storefront Catalog, Cart & Simulated Orders
+app.use('/api/auth', authRoutes);
+app.use('/api', catalogRoutes);
+app.use('/api/cart', cartRoutes);
+app.use('/api/orders', orderRoutes);
+
+// Personalized & Research QA Endpoint
+app.post('/api/ask', optionalAuth, async (req, res) => {
   try {
-    const { question, method } = req.body;
-    if (!question || typeof question !== 'string') {
+    const { question, method } = req.body || {};
+    if (!question || typeof question !== 'string' || !question.trim()) {
       return res.status(400).json({ error: 'Question string is required' });
     }
 
-    const selectedMethod = method || 'ours';
-    const result = await processQuestion(question, selectedMethod);
+    const allowedMethods = new Set(['ours', 'llm_only', 'standard_rag', 'kg_only', 'hybrid']);
+    const selectedMethod = allowedMethods.has(method) ? method : 'ours';
+    const result = await processQuestion(question.trim(), selectedMethod, {
+      userId: req.user?.id || null,
+    });
     res.json(result);
   } catch (err) {
     console.error('Error in /api/ask:', err);
@@ -55,14 +95,17 @@ app.post('/api/ask', async (req, res) => {
   }
 });
 
-// POST /api/feedback
 app.post('/api/feedback', (req, res) => {
   try {
-    const { question, method, rating } = req.body; // rating: 1 or 0
+    const { question, method, rating } = req.body || {};
+    if (!question || typeof question !== 'string') {
+      return res.status(400).json({ error: 'Question string is required' });
+    }
+
     const entry = {
       id: Date.now(),
       question,
-      method,
+      method: method || 'ours',
       rating: rating === 1 || rating === '1' ? 1 : 0,
       timestamp: new Date().toISOString(),
     };
@@ -76,7 +119,6 @@ app.post('/api/feedback', (req, res) => {
   }
 });
 
-// GET /api/stats
 app.get('/api/stats', (req, res) => {
   const total = feedbackList.length;
   const positive = feedbackList.filter(f => f.rating === 1).length;
@@ -89,19 +131,52 @@ app.get('/api/stats', (req, res) => {
   });
 });
 
-// GET /api/evaluate
-app.get('/api/evaluate', async (req, res) => {
-  try {
-    const results = await runEvaluation();
-    res.json(results);
-  } catch (err) {
-    console.error('Error in /api/evaluate:', err);
-    res.status(500).json({ error: err.message });
-  }
+app.get('/api/evaluate/retrieval', (req, res) => {
+  const saved = getSavedRetrievalEvalResults();
+  const status = getRetrievalEvalStatus();
+  res.json({ status, report: saved });
 });
 
-const PORT = process.env.PORT || 5000;
+app.get('/api/evaluate/retrieval/status', (req, res) => {
+  res.json(getRetrievalEvalStatus());
+});
+
+app.post('/api/evaluate/retrieval/run', async (req, res) => {
+  const status = getRetrievalEvalStatus();
+  if (status.running) {
+    return res.status(409).json({ error: 'Retrieval evaluation is already running.', status });
+  }
+
+  const sampleSize = Math.min(1000, Math.max(1, Number.parseInt(req.body?.sampleSize ?? 1000, 10) || 1000));
+  const concurrency = Math.min(8, Math.max(1, Number.parseInt(req.body?.concurrency ?? 4, 10) || 4));
+  const force = Boolean(req.body?.force);
+
+  // Start asynchronously so client can poll /api/evaluate/retrieval/status
+  runRetrievalEvaluation({ sampleSize, concurrency, force }).catch(err => {
+    console.error('Background retrieval evaluation failed:', err);
+  });
+
+  res.status(202).json({ started: true, sampleSize, concurrency });
+});
+
+app.get('/api/evaluate/retrieval/export', (req, res) => {
+  const saved = getSavedRetrievalEvalResults();
+  if (!saved) {
+    return res.status(404).json({ error: 'No saved retrieval evaluation results found.' });
+  }
+  const format = (req.query.format || 'json').toString().toLowerCase();
+  if (format === 'csv') {
+    res.setHeader('Content-Type', 'text/csv');
+    res.setHeader('Content-Disposition', 'attachment; filename="retrievalEvalResults.csv"');
+    return res.send(exportRetrievalEvalCsv(saved));
+  }
+  res.setHeader('Content-Type', 'application/json');
+  res.setHeader('Content-Disposition', 'attachment; filename="retrievalEvalResults.json"');
+  return res.send(JSON.stringify(saved, null, 2));
+});
+
+const PORT = config.port;
 app.listen(PORT, async () => {
   await initServer();
-  console.log(`🚀 KG-RAG E-Commerce Server listening on http://localhost:${PORT}`);
+  console.log(`🚀 graph-rag Server listening on http://localhost:${PORT}`);
 });
